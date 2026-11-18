@@ -1,0 +1,21 @@
+{
+  "nodeId": "RF-MODEL-001",
+  "geometry": {"x": 0.0, "y": 0.0, "z": 0.0},
+  "frequencyHz": 2400000000,
+  "impedanceOhms": 50,
+  "voltage": {"real": 1.0, "imag": 0.0},
+  "current": {"real": 0.02, "imag": 0.0},
+  "sParameters": {
+    "s11": null,
+    "s21": null,
+    "s12": null,
+    "s22": null
+  },
+  "phaseDegrees": 0,
+  "gainDb": 0,
+  "lossDb": 0,
+  "coupling": 0,
+  "polarization": "unknown",
+  "conductivitySm": 0,
+  "permittivity": 1
+}

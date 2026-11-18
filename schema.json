@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RF Node Model",
+  "type": "object",
+  "required": ["nodeId", "geometry", "frequencyHz", "impedanceOhms",
+    "voltage", "current", "sParameters", "phaseDegrees",
+    "gainDb", "lossDb", "coupling", "polarization",
+    "conductivitySm", "permittivity"],
+  "properties": {
+    "nodeId": {"type": "string", "minLength": 1},
+    "geometry": {
+      "type": "object",
+      "required": ["x", "y", "z"],
+      "properties": {
+        "x": {"type": "number"},
+        "y": {"type": "number"},
+        "z": {"type": "number"}
+      },
+      "additionalProperties": false
+    },
+    "frequencyHz": {"type": "number", "exclusiveMinimum": 0},
+    "impedanceOhms": {"type": "number", "minimum": 0},
+    "voltage": {
+      "type": "object",
+      "required": ["real", "imag"],
+      "properties": {
+        "real": {"type": "number"},
+        "imag": {"type": "number"}
+      },
+      "additionalProperties": false
+    },
+    "current": {
+      "type": "object",
+      "required": ["real", "imag"],
+      "properties": {
+        "real": {"type": "number"},
+        "imag": {"type": "number"}
+      },
+      "additionalProperties": false
+    },
+    "sParameters": {
+      "type": "object",
+      "description": "Measurement/model placeholders",
+      "properties": {
+        "s11": {"type": ["number", "null"]},
+        "s21": {"type": ["number", "null"]},
+        "s12": {"type": ["number", "null"]},
+        "s22": {"type": ["number", "null"]}
+      },
+      "additionalProperties": false
+    },
+    "phaseDegrees": {"type": "number"},
+    "gainDb": {"type": "number"},
+    "lossDb": {"type": "number", "minimum": 0},
+    "coupling": {"type": "number", "minimum": 0},
+    "polarization": {
+      "type": "string",
+      "enum": ["linear", "circular", "elliptical", "unknown"]
+    },
+    "conductivitySm": {"type": "number", "minimum": 0},
+    "permittivity": {"type": "number", "exclusiveMinimum": 0}
+  },
+  "additionalProperties": false
+}
