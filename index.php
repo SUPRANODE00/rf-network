@@ -12,7 +12,7 @@ if ($path === '/' || $path === '/index.php') {
         'domain'  => 'houstonsataniccouncil.com',
         'status'  => 'ok',
         'external_actions_enabled' => false,
-        'routes'  => ['/health.php', '/api.php', '/dashboard.php'],
+        'routes'  => ['/health.php', '/api.php', '/dashboard.php', '/axis-09.php', '/divisions/division-01.php', '/divisions/division-02.php', '/divisions/division-03.php', '/divisions/division-04.php', '/divisions/division-05.php', '/divisions/division-06.php', '/divisions/division-07.php', '/divisions/division-08.php', '/divisions/division-09.php'],
     ], JSON_UNESCAPED_SLASHES);
     exit;
 }
