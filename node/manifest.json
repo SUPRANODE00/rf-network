@@ -1,0 +1,57 @@
+{
+  "node_id": "CAPSULECRAFT-AXIS-09",
+  "name": "D3M13N CAPSULECRAFT — AXIS-09 Repository Node",
+  "organization": "SUPRANODE00",
+  "repository": "rf-network",
+  "repository_url": "https://github.com/SUPRANODE00/rf-network",
+  "owner_attribution": "Erik Ivan Rivera, DBA D3M13N 𖤐 CAPSULECRAFT",
+  "version": "0.1.0",
+  "release": "AXIS-09 v0.1.0",
+  "status": "scaffold",
+  "operational_principle": "Read-only telemetry by default",
+  "architecture": [
+    "PHP",
+    "MySQL",
+    "JavaScript"
+  ],
+  "validation": [
+    "Python",
+    "GitHub Actions"
+  ],
+  "branches": {
+    "primary": "main",
+    "integration": "develop",
+    "implementation": "feature/capsulecraft-axis09"
+  },
+  "capabilities": [
+    "repository-node-identity",
+    "health-reporting",
+    "node-discovery",
+    "axis-academy-curriculum",
+    "membership-schema",
+    "recognition-schema",
+    "sl1thr-hid-specification",
+    "node-integrity-validation"
+  ],
+  "endpoints": {
+    "health": "public/health.php",
+    "node": "public/node.php",
+    "dashboard": "public/index.php"
+  },
+  "synchronization": {
+    "status": "local-only",
+    "monitored_sync_enabled": false,
+    "note": "Monitored synchronization between repository nodes is a later milestone; v0.1.0 reports identity and health locally only."
+  },
+  "safety": {
+    "external_actions_enabled": false,
+    "physical_commands_enabled": false,
+    "automatic_deployment_enabled": false,
+    "read_only_telemetry_by_default": true
+  },
+  "external_actions_enabled": false,
+  "physical_commands_enabled": false,
+  "automatic_deployment_enabled": false,
+  "next_milestone": "AXIS-09 v0.2.0: Persistent Node Identity + Membership Database + Authenticated Recognition",
+  "governing_principle": "THE REPOSITORY IS THE BLUEPRINT. THE NODE IS ITS OPERATIONAL IDENTITY. THE NETWORK IS THE CONTINUITY BETWEEN NODES."
+}
