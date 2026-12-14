@@ -1,4 +1,4 @@
-"""Tests for the AXIS-09 repository node manifest validator (2 tests)."""
+"""Tests for the AXIS-09 repository node manifest validator."""
 import copy
 import importlib.util
 import json
@@ -23,6 +23,10 @@ class TestValidateNode(unittest.TestCase):
         self.assertEqual(validate_node.validate_manifest(self.manifest), [])
         self.assertEqual(self.manifest["node_id"], "CAPSULECRAFT-AXIS-09")
         self.assertIs(self.manifest["external_actions_enabled"], False)
+        # v0.2.0: auth capability present but shipped disabled.
+        self.assertIn("persistent-node-identity", self.manifest["capabilities"])
+        self.assertIs(
+            self.manifest["safety"]["authenticated_membership_enabled"], False)
 
     def test_unsafe_or_wrong_identity_is_rejected(self):
         bad = copy.deepcopy(self.manifest)

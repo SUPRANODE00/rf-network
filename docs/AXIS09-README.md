@@ -1,6 +1,6 @@
 # D3M13N 𖤐 CAPSULECRAFT — AXIS-09 Repository Node
 
-**Release:** AXIS-09 v0.1.0 · **Node:** `CAPSULECRAFT-AXIS-09`
+**Release:** AXIS-09 v0.2.0 · **Node:** `CAPSULECRAFT-AXIS-09`
 **Repository:** SUPRANODE00/rf-network · **Owner:** Erik Ivan Rivera,
 DBA D3M13N 𖤐 CAPSULECRAFT
 
@@ -33,7 +33,7 @@ Safety defaults (fail-closed scaffold):
 `external_actions_enabled=false`, `physical_commands_enabled=false`,
 `automatic_deployment_enabled=false`.
 
-## Components (17 files)
+## Components (25 files; v0.2.0 adds identity + auth)
 
 | Component | Path | Purpose |
 |---|---|---|
@@ -51,10 +51,16 @@ Safety defaults (fail-closed scaffold):
 | Config example | `config/config.example.php` | Placeholders only |
 | Installation script | `scripts/install-overlay.sh` | Non-destructive repository integration |
 | This readme | `docs/AXIS09-README.md` | Operational overview |
+| Persistent identity | `scripts/provision-node-identity.php` | One-time instance UUID + fingerprint |
+| Membership auth | `public/auth.php` + `public/lib/` | Register/login, disabled by default |
+| Recognition API | `public/recognition.php` | Admin-granted, audited |
+| Admin bootstrap | `scripts/create-admin.php` | First admin, no default password |
+| v0.2.0 migration | `database/migration-v0.2.0.sql` | Role, identity, login attempts |
+| v0.2.0 guide | `docs/v0.2.0-identity-membership-auth.md` | Activation sequence |
 
 ## Install using Termux
 
-Download `D3M13N_CAPSULECRAFT_AXIS09_repository_overlay_v0.1.0.zip`
+Download `D3M13N_CAPSULECRAFT_AXIS09_repository_overlay_v0.2.0.zip`
 into your Android Downloads folder, then:
 
 ```bash
@@ -63,7 +69,7 @@ pkg install -y unzip python php git
 
 mkdir -p "$HOME/capsulecraft-axis09-stage"
 
-unzip -o "$HOME/storage/downloads/D3M13N_CAPSULECRAFT_AXIS09_repository_overlay_v0.1.0.zip" \
+unzip -o "$HOME/storage/downloads/D3M13N_CAPSULECRAFT_AXIS09_repository_overlay_v0.2.0.zip" \
   -d "$HOME/capsulecraft-axis09-stage"
 
 bash "$HOME/capsulecraft-axis09-stage/scripts/install-overlay.sh" \
@@ -118,8 +124,12 @@ Actions, configure the IONOS PHP/MySQL environment, activate
 authenticated membership and recognition, and establish monitored
 synchronization between repository nodes.
 
-**Next milestone:** AXIS-09 v0.2.0 — Persistent Node Identity +
-Membership Database + Authenticated Recognition.
+v0.2.0 (persistent identity + membership auth + authenticated
+recognition) ships disabled by default; see
+`docs/v0.2.0-identity-membership-auth.md` for activation.
+
+**Next milestone:** AXIS-09 v0.3.0 — Monitored Synchronization
+Between Repository Nodes.
 
 > THE REPOSITORY IS THE BLUEPRINT. THE NODE IS ITS OPERATIONAL
 > IDENTITY. THE NETWORK IS THE CONTINUITY BETWEEN NODES.

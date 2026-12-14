@@ -55,3 +55,17 @@ Erik, recorded with the change that makes it.
 - Unexpected node status or sync records: set the node back to
   `scaffold` in the manifest, keep flags false, and investigate from
   logs before re-activating.
+
+## v0.2.0 auth addendum
+
+- Authenticated membership ships **disabled**
+  (`auth_enabled=false`, `registration_enabled=false` in the
+  server-only config). Enabling either is Erik's explicit
+  server-side decision after migration, admin bootstrap, and HTTPS
+  (see `docs/v0.2.0-identity-membership-auth.md`).
+- Registration is pending-by-default; activation and recognition
+  grants are admin acts, audited in `audit_log`.
+- The persistent identity file lives outside the web root and
+  repository (mode 0600) and is never overwritten by tooling.
+- Rollback for auth is one config flip back to `false`; endpoints
+  then refuse with 503.

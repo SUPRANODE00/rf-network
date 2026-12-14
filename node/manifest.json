@@ -5,8 +5,8 @@
   "repository": "rf-network",
   "repository_url": "https://github.com/SUPRANODE00/rf-network",
   "owner_attribution": "Erik Ivan Rivera, DBA D3M13N 𖤐 CAPSULECRAFT",
-  "version": "0.1.0",
-  "release": "AXIS-09 v0.1.0",
+  "version": "0.2.0",
+  "release": "AXIS-09 v0.2.0",
   "status": "scaffold",
   "operational_principle": "Read-only telemetry by default",
   "architecture": [
@@ -21,37 +21,43 @@
   "branches": {
     "primary": "main",
     "integration": "develop",
-    "implementation": "feature/capsulecraft-axis09"
+    "implementation": "feature/axis09-v0.2.0"
   },
   "capabilities": [
     "repository-node-identity",
+    "persistent-node-identity",
     "health-reporting",
     "node-discovery",
     "axis-academy-curriculum",
     "membership-schema",
+    "membership-auth-scaffold",
     "recognition-schema",
+    "authenticated-recognition-scaffold",
     "sl1thr-hid-specification",
     "node-integrity-validation"
   ],
   "endpoints": {
     "health": "public/health.php",
     "node": "public/node.php",
-    "dashboard": "public/index.php"
+    "dashboard": "public/index.php",
+    "auth": "public/auth.php",
+    "recognition": "public/recognition.php"
   },
   "synchronization": {
     "status": "local-only",
     "monitored_sync_enabled": false,
-    "note": "Monitored synchronization between repository nodes is a later milestone; v0.1.0 reports identity and health locally only."
+    "note": "Monitored synchronization between repository nodes is a later milestone; v0.2.0 adds persistent identity and authenticated membership/recognition, disabled until Erik enables them server-side."
   },
   "safety": {
     "external_actions_enabled": false,
     "physical_commands_enabled": false,
     "automatic_deployment_enabled": false,
-    "read_only_telemetry_by_default": true
+    "read_only_telemetry_by_default": true,
+    "authenticated_membership_enabled": false
   },
   "external_actions_enabled": false,
   "physical_commands_enabled": false,
   "automatic_deployment_enabled": false,
-  "next_milestone": "AXIS-09 v0.2.0: Persistent Node Identity + Membership Database + Authenticated Recognition",
+  "next_milestone": "AXIS-09 v0.3.0: Monitored Synchronization Between Repository Nodes",
   "governing_principle": "THE REPOSITORY IS THE BLUEPRINT. THE NODE IS ITS OPERATIONAL IDENTITY. THE NETWORK IS THE CONTINUITY BETWEEN NODES."
 }
