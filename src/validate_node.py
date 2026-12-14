@@ -48,8 +48,9 @@ def validate_manifest(data):
         errors.append("branches.primary must be 'main'")
     if branches.get("integration") != "develop":
         errors.append("branches.integration must be 'develop'")
-    if branches.get("implementation") != "feature/capsulecraft-axis09":
-        errors.append("branches.implementation must be 'feature/capsulecraft-axis09'")
+    impl = str(branches.get("implementation", ""))
+    if not impl.startswith("feature/"):
+        errors.append("branches.implementation must be a feature/ branch")
     if not data.get("capabilities"):
         errors.append("capabilities must be a non-empty list")
     endpoints = data.get("endpoints") or {}
@@ -66,6 +67,12 @@ def validate_manifest(data):
             errors.append(f"safety.{flag} must be false")
     if safety.get("read_only_telemetry_by_default") is not True:
         errors.append("safety.read_only_telemetry_by_default must be true")
+    # Auth ships disabled in the scaffold; enabling it is a server-side
+    # config decision by Erik, never a manifest edit alone.
+    if "authenticated_membership_enabled" in safety and \
+            safety.get("authenticated_membership_enabled") is not False:
+        errors.append(
+            "safety.authenticated_membership_enabled must be false in the scaffold")
     sync = data.get("synchronization") or {}
     if sync.get("monitored_sync_enabled") is not False:
         errors.append("synchronization.monitored_sync_enabled must be false in v0.1.0")
