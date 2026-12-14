@@ -1,0 +1,12 @@
+{
+  "source": "synthetic",
+  "intent": "simulate",
+  "category": "model",
+  "build_type": "simulation",
+  "model": "example-model-v1",
+  "artifact_sha256": null,
+  "identifiers": {
+    "node_ref": "replace-with-non-sensitive-demo-id",
+    "run_ref": "demo-run-001"
+  }
+}
